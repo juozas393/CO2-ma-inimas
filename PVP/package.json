@@ -1,0 +1,24 @@
+{
+  "name": "transporto-emisiju-skaiciuokle",
+  "version": "1.0.0",
+  "description": "Skaičiuoklė, leidžianti palyginti viešojo ir asmeninio transporto energijos suvartojimą bei taršos lygį",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "transportas",
+    "emisijos",
+    "klimato-kaita",
+    "skaiciuokle"
+  ],
+  "author": "KTU K555 Komanda",
+  "license": "MIT",
+  "dependencies": {
+    "http": "^0.0.1-security"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  }
+} 

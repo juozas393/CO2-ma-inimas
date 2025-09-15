@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transporto emisijų skaičiuoklė - CO₂ mažinimas Lietuvoje</title>
+    <meta name="description" content="Palyginkite skirtingų transporto priemonių CO₂ emisijas ir energijos suvartojimą Lietuvoje. Interaktyvi skaičiuoklė aplinkosauginiams sprendimams.">
+    <meta name="keywords" content="CO2, emisijos, transportas, klimato kaita, Lietuva, ekologija, viešasis transportas">
+    <meta name="author" content="KTU K555 Komanda">
+    <meta property="og:title" content="Transporto emisijų skaičiuoklė">
+    <meta property="og:description" content="Palyginkite transporto priemonių CO₂ emisijas ir energijos suvartojimą Lietuvoje">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#2e7d32">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="style.css">
+    <noscript><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"></noscript>
+</head>
+<body>
+    <div class="container py-5">
+        <header class="text-center mb-5">
+            <h1>Viešojo ir asmeninio transporto poveikis klimato kaitai</h1>
+            <p class="lead">Palyginkite skirtingų transporto priemonių energijos suvartojimą ir CO₂ emisijas Lietuvoje</p>
+        </header>
+
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <form id="transportForm">
+                            <div class="mb-3">
+                                <label for="distance" class="form-label">Kelionės atstumas (km)</label>
+                                <input type="number" class="form-control" id="distance" min="1" max="1000" value="10" required>
+                                <div class="form-text">Įveskite planuojamos kelionės atstumą</div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">Transporto priemonės tipas</label>
+                                <div class="transport-options">
+                                    <div class="form-check custom-radio">
+                                        <input class="form-check-input" type="radio" name="transportType" id="car" value="auto" checked>
+                                        <label class="form-check-label" for="car">
+                                            <i class="transport-icon car-icon"></i>
+                                            Asmeninis automobilis
+                                        </label>
+                                    </div>
+                                    <div class="form-check custom-radio">
+                                        <input class="form-check-input" type="radio" name="transportType" id="bus" value="autobusas">
+                                        <label class="form-check-label" for="bus">
+                                            <i class="transport-icon bus-icon"></i>
+                                            Autobusas
+                                        </label>
+                                    </div>
+                                    <div class="form-check custom-radio">
+                                        <input class="form-check-input" type="radio" name="transportType" id="train" value="traukinys">
+                                        <label class="form-check-label" for="train">
+                                            <i class="transport-icon train-icon"></i>
+                                            Traukinys
+                                        </label>
+                                    </div>
+                                    <div class="form-check custom-radio">
+                                        <input class="form-check-input" type="radio" name="transportType" id="bicycle" value="dviratis">
+                                        <label class="form-check-label" for="bicycle">
+                                            <i class="transport-icon bicycle-icon"></i>
+                                            Dviratis
+                                        </label>
+                                    </div>
+                                    <div class="form-check custom-radio">
+                                        <input class="form-check-input" type="radio" name="transportType" id="walking" value="pesciomis">
+                                        <label class="form-check-label" for="walking">
+                                            <i class="transport-icon walking-icon"></i>
+                                            Ėjimas pėsčiomis
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Autobuso tipo pasirinkimas -->
+                            <div id="busTypeContainer" class="mb-3" style="display: none;">
+                                <label for="busType" class="form-label">Autobuso tipas</label>
+                                <select class="form-select" id="busType">
+                                    <option value="miesto">Miesto (Kauno)</option>
+                                    <option value="tarpmiestinis">Tarpmiestinis</option>
+                                </select>
+                                <div class="form-text">Miesto autobusai turi daugiau stotelių ir pravažiuoja trumpesnius atstumus</div>
+                            </div>
+
+                            <!-- Traukinio tipo pasirinkimas -->
+                            <div id="trainTypeContainer" class="mb-3" style="display: none;">
+                                <label for="trainType" class="form-label">Traukinio tipas</label>
+                                <select class="form-select" id="trainType">
+                                    <option value="elektrinis">Elektrinis</option>
+                                    <option value="dyzelinis">Dyzelinis</option>
+                                </select>
+                                <div class="form-text">Lietuvoje naudojami tiek elektriniai, tiek dyzeliniai traukiniai</div>
+                            </div>
+
+                            <!-- Automobilio parinktys -->
+                            <div id="carOptions" class="mb-3">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <label for="fuelType" class="form-label">Kuro tipas</label>
+                                        <select class="form-select" id="fuelType">
+                                            <option value="benzinas">Benzinas</option>
+                                            <option value="dyzelis">Dyzelinas</option>
+                                            <option value="dujos">Dujos (LPG)</option>
+                                            <option value="hibridas">Hibridas</option>
+                                            <option value="elektra">Elektrinis</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="carSize" class="form-label">Automobilio dydis</label>
+                                        <select class="form-select" id="carSize">
+                                            <option value="mazas">Mažas (iki 1.4L)</option>
+                                            <option value="vidutinis" selected>Vidutinis (1.4-2.0L)</option>
+                                            <option value="didelis">Didelis (virš 2.0L)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-text">Automobilio dydis ir kuro tipas turi didelę įtaką CO₂ emisijai ir kuro sąnaudoms</div>
+                            </div>
+
+                            <div id="fuelConsumption" class="mb-3">
+                                <label for="consumption" class="form-label">Vidutinės sąnaudos <span id="consumptionUnit">l/100km</span></label>
+                                <input type="number" class="form-control" id="consumption" min="0.1" max="30" step="0.1" value="7.5">
+                                <div class="form-text">Standartinės vertės nustatomos pagal automobilio tipą ir dydį, galite redaguoti</div>
+                            </div>
+
+                            <div id="passengersContainer" class="mb-3">
+                                <label for="passengers" class="form-label">Keleivių skaičius</label>
+                                <input type="number" class="form-control" id="passengers" min="1" max="50" value="1">
+                                <div class="form-text">Didesnis keleivių skaičius mažina vienam asmeniui tenkančią CO₂ emisiją</div>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <button type="submit" class="btn btn-primary col-12">Skaičiuoti emisijas</button>
+                                <button type="button" id="showCalcMethod" class="btn btn-outline-secondary col-12 mt-2">Kaip skaičiuojama?</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-center mt-4">
+            <div class="col-lg-10">
+                <div id="results" class="card shadow d-none">
+                    <div class="card-header bg-success text-white">
+                        <h3 class="card-title mb-0">Rezultatai ir aplinkosauginė nauda</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="result-summary">
+                                    <h4>Jūsų kelionė</h4>
+                                    <ul class="list-group mb-3">
+                                        <li class="list-group-item d-flex justify-content-between">
+                                            <span>Atstumas:</span>
+                                            <strong id="resultDistance">0 km</strong>
+                                        </li>
+                                        <li class="list-group-item d-flex justify-content-between">
+                                            <span>Transporto priemonė:</span>
+                                            <strong id="resultTransport">-</strong>
+                                        </li>
+                                        <li class="list-group-item d-flex justify-content-between">
+                                            <span>CO₂ emisija 1 keleiviui:</span>
+                                            <strong id="resultCO2">0 kg</strong>
+                                        </li>
+                                        <li id="totalEmissionsContainer" class="list-group-item d-flex justify-content-between" style="display: none;">
+                                            <span>Bendros CO₂ emisijos:</span>
+                                            <strong id="resultTotalEmissions">0 kg</strong>
+                                        </li>
+                                        <li id="energyContainer" class="list-group-item d-flex justify-content-between">
+                                            <span>Energijos sąnaudos:</span>
+                                            <strong id="resultEnergy">0</strong>
+                                        </li>
+                                        <li class="list-group-item d-flex justify-content-between">
+                                            <span>Efektyvumas:</span>
+                                            <strong id="transportEfficiency">-</strong>
+                                        </li>
+                                    </ul>
+                                    
+                                    <div id="co2Comparison" class="co2-indicator mt-3 mb-4">
+                                        <span id="co2PercentReduction" class="fw-bold fs-5">0% mažiau CO₂</span>
+                                        <div class="progress mt-2" style="height: 10px;">
+                                            <div class="progress-bar bg-success" role="progressbar" style="width: 0%"></div>
+                                        </div>
+                                        <small class="text-muted">Lyginant su vidutiniu benzininiu automobiliu (1,3 keleivio - Lietuvos vidurkis)</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <h4>Palyginimas su alternatyvomis</h4>
+                                <div id="comparisonChart" style="height: 300px;"></div>
+                                <div class="text-muted small text-center mt-2">
+                                    Užveskite pelės žymeklį ant stulpelio, kad pamatytumėte tikslią CO₂ emisiją
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 ecological-benefits">
+                            <h4>Jūsų indėlis į aplinkos apsaugą</h4>
+                            <p>Pasirinkę šį transportą vietoj vidutinio benzininio automobilio, jūs sumažinate CO₂ emisiją <strong id="ecoSaving" class="fs-4 text-success">0</strong> kg.</p>
+                            <p>Tai atitinka vieną iš šių atvejų:</p>
+                            
+                            <div class="row eco-equivalents">
+                                <div class="col-md-4 col-sm-6 mb-3">
+                                    <div class="eco-card">
+                                        <div class="eco-icon tree-icon"></div>
+                                        <div class="eco-value"><span id="treeDays">0</span></div>
+                                        <div class="eco-label">dienų medžio sugeriamam CO₂</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 col-sm-6 mb-3">
+                                    <div class="eco-card">
+                                        <div class="eco-icon bulb-icon"></div>
+                                        <div class="eco-value"><span id="lightBulbHours">0</span></div>
+                                        <div class="eco-label">LED lemputės darbo valandų</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 col-sm-6 mb-3">
+                                    <div class="eco-card">
+                                        <div class="eco-icon phone-icon"></div>
+                                        <div class="eco-value"><span id="smartphoneCharges">0</span></div>
+                                        <div class="eco-label">išmaniojo telefono įkrovimų</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 col-sm-6 mb-3">
+                                    <div class="eco-card">
+                                        <div class="eco-icon coffee-icon"></div>
+                                        <div class="eco-value"><span id="coffeeCups">0</span></div>
+                                        <div class="eco-label">puodelių kavos gamybos</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 col-sm-6 mb-3">
+                                    <div class="eco-card">
+                                        <div class="eco-icon beef-icon"></div>
+                                        <div class="eco-value"><span id="beefKg">0</span> kg</div>
+                                        <div class="eco-label">jautienos gamybos</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="alert alert-info mt-3" role="alert">
+                                <strong>Svarbu:</strong> Skaičiavimai atlikti remiantis duomenimis iš Europos aplinkos agentūros, Tarptautinės energetikos agentūros ir Lietuvos energetikos instituto.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="mt-5 pt-3 text-center text-muted border-top">
+            <p></p>
+            <p class="mb-0">KTU K555 Komanda 2025</p>
+        </footer>
+    </div>
+
+    <!-- Modal langas skaičiavimo metodikai -->
+    <div class="modal fade" id="calcMethodModal" tabindex="-1" aria-labelledby="calcMethodModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="calcMethodModalLabel">Emisijų skaičiavimo metodika</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <h6>Skaičiavimo formulės:</h6>
+            <p><strong>Automobiliams:</strong></p>
+            <ul>
+              <li>CO₂ emisija (g/km) × atstumas (km) ÷ keleivių skaičius = CO₂ emisija keleiviui (g)</li>
+              <li>Tikslinimo formulė: kuro sąnaudos (l/100km) × kuro CO₂ faktorius (g/l) × atstumas (km) ÷ 100 ÷ keleivių skaičius</li>
+              <li>Benzino CO₂ faktorius: 2310 g/l</li>
+              <li>Dyzelio CO₂ faktorius: 2680 g/l</li>
+              <li>Dujų CO₂ faktorius: 1510 g/l</li>
+            </ul>
+            <p><strong>Viešajam transportui:</strong></p>
+            <ul>
+              <li>CO₂ emisija (g/km) × atstumas (km) = CO₂ emisija keleiviui (g)</li>
+              <li>Bendra emisija: CO₂ emisija keleiviui × keleivių skaičius</li>
+            </ul>
+            <p><strong>Kuro sąnaudų skaičiavimas iš CO₂ emisijos:</strong></p>
+            <ul>
+              <li>Benzinas: CO₂ emisija (g/km) ÷ 23.1 = kuro sąnaudos (l/100km)</li>
+              <li>Dyzelis: CO₂ emisija (g/km) ÷ 26.8 = kuro sąnaudos (l/100km)</li>
+            </ul>
+            <hr>
+            <p class="small text-muted">Pastaba: skaičiavimai yra apytiksliai ir remiasi vidutiniais duomenimis. Realios emisijos gali skirtis priklausomai nuo automobilio būklės, vairavimo stiliaus ir kitų faktorių.</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Uždaryti</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="script.js" defer></script>
+</body>
+</html> 
